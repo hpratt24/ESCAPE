@@ -247,7 +247,6 @@ def build_ne_te(shot, time):
     equilibrium = xr.open_zarr(store, group="equilibrium")
     eq_times = np.asarray(equilibrium["time"].values, dtype=float)
     eq_time_idx = int(np.argmin(np.abs(eq_times - actual_time)))
-    eq_time = float(eq_times[eq_time_idx])
 
     # Extract R and Z coordinate arrays.
     eq_R = np.asarray(equilibrium["major_radius"].values, dtype=float)
